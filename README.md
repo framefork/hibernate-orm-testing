@@ -1,6 +1,6 @@
 # Hibernate ORM testing
 
-Primitives for integration tests against Hibernate ORM 6.1 through 8.0, on PostgreSQL and MySQL running in [Testcontainers](https://java.testcontainers.org/).
+Primitives for integration tests against Hibernate ORM 6.1 through 8.0, on PostgreSQL, MySQL and MariaDB running in [Testcontainers](https://java.testcontainers.org/).
 
 ## Installation
 
@@ -22,12 +22,12 @@ Every Hibernate ORM minor a module covers is tested at its newest patch, listed 
 
 Minimum supported Java is 17. The tests need a Docker daemon that Testcontainers can reach.
 
-From 0.2.0 on, the library runs on Testcontainers 2.x: it depends on `org.testcontainers:testcontainers-jdbc`, `testcontainers-postgresql` and `testcontainers-mysql`, which replace the 1.x artifacts `jdbc`, `postgresql` and `mysql`.
+From 0.2.0 on, the library runs on Testcontainers 2.x: it depends on `org.testcontainers:testcontainers-jdbc`, `testcontainers-postgresql`, `testcontainers-mysql` and `testcontainers-mariadb`, which replace the 1.x artifacts `jdbc`, `postgresql`, `mysql` and `mariadb`.
 It cannot share a test classpath with Testcontainers 1.x, so a build that still has to stay on Testcontainers 1.x stays on hibernate-orm-testing 0.1.x.
 
 ## Usage
 
-Extend `AbstractPostgreSQLIntegrationTest` or `AbstractMySQLIntegrationTest` and list the entities the test needs.
+Extend `AbstractPostgreSQLIntegrationTest`, `AbstractMySQLIntegrationTest` or `AbstractMariaDBIntegrationTest` and list the entities the test needs.
 Before each test the base class builds a fresh `SessionFactory`, which creates the schema; after each test it closes the factory, which drops the schema.
 
 ```java
@@ -69,7 +69,7 @@ class BookPersistenceTest extends AbstractPostgreSQLIntegrationTest
 
 The parts the base classes are built from can be used on their own:
 
-- `PostgreSQLTestDatabase.shared()` and `MySQLTestDatabase.shared()` (module `hibernate-orm-testing-database`) start one container per Docker image and JVM on first use and give you its JDBC URL, credentials and a `DataSource`. Pass an image to `shared(String)` to test another database version.
+- `PostgreSQLTestDatabase.shared()`, `MySQLTestDatabase.shared()` and `MariaDBTestDatabase.shared()` (module `hibernate-orm-testing-database`) start one container per Docker image and JVM on first use and give you its JDBC URL, credentials and a `DataSource`. Pass an image to `shared(String)` to test another database version.
 - `TestSessionFactoryBuilder.forDatabase(database).annotatedClasses(...).setting(...).build()` builds a `SessionFactory` through Hibernate's native bootstrap, with `hibernate.hbm2ddl.auto=create-drop`.
 - `TestTransactions.inTransaction(entityManagerFactory, em -> ...)` and `TestTransactions.runInTransaction(...)` run work in a transaction, as `doInJPA` does.
 
