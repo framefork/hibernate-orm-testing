@@ -3,8 +3,8 @@ testcontainers = "1.21.4"
 
 [libraries]
 junit-jupiter-api = { module = "org.junit.jupiter:junit-jupiter-api", version = "5.10.3" }
-assertj-core = { module = "org.assertj:assertj-core", version = "3.27.4" }
-logback-classic = { module = "ch.qos.logback:logback-classic", version = "1.5.12" }
+assertj-core = { module = "org.assertj:assertj-core", version = "3.27.7" }
+logback-classic = { module = "ch.qos.logback:logback-classic", version = "1.5.38" }
 
 testcontainers-jdbc = { module = "org.testcontainers:jdbc", version.ref = "testcontainers" }
 testcontainers-postgresql = { module = "org.testcontainers:postgresql", version.ref = "testcontainers" }

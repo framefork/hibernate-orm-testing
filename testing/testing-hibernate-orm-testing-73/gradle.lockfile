@@ -2,8 +2,8 @@
 # Manual edits can break the build and are not advised.
 # This file is expected to be part of source control.
 # To regenerate this file, run: ./gradlew :testing-hibernate-orm-testing-73:dependencies --write-locks
-ch.qos.logback:logback-classic:1.5.12=testRuntimeClasspath
-ch.qos.logback:logback-core:1.5.12=testRuntimeClasspath
+ch.qos.logback:logback-classic:1.5.38=testRuntimeClasspath
+ch.qos.logback:logback-core:1.5.38=testRuntimeClasspath
 com.fasterxml.jackson.core:jackson-annotations:2.10.3=testCompileClasspath,testRuntimeClasspath
 com.github.ben-manes.caffeine:caffeine:3.0.5=annotationProcessor,testAnnotationProcessor
 com.github.docker-java:docker-java-api:3.4.2=testCompileClasspath,testRuntimeClasspath
@@ -37,13 +37,13 @@ jakarta.persistence:jakarta.persistence-api:3.2.0=testCompileClasspath,testRunti
 jakarta.transaction:jakarta.transaction-api:2.0.1=testCompileClasspath,testRuntimeClasspath
 jakarta.xml.bind:jakarta.xml.bind-api:4.0.4=testRuntimeClasspath
 javax.inject:javax.inject:1=annotationProcessor,testAnnotationProcessor
-net.bytebuddy:byte-buddy:1.15.11=testCompileClasspath
+net.bytebuddy:byte-buddy:1.18.3=testCompileClasspath
 net.bytebuddy:byte-buddy:1.18.8=testRuntimeClasspath
 net.java.dev.jna:jna:5.13.0=testCompileClasspath,testRuntimeClasspath
 org.antlr:antlr4-runtime:4.13.2=testRuntimeClasspath
 org.apache.commons:commons-compress:1.24.0=testCompileClasspath,testRuntimeClasspath
 org.apiguardian:apiguardian-api:1.1.2=testCompileClasspath
-org.assertj:assertj-core:3.27.4=testCompileClasspath,testRuntimeClasspath
+org.assertj:assertj-core:3.27.7=testCompileClasspath,testRuntimeClasspath
 org.checkerframework:checker-qual:3.48.2=compileClasspath
 org.checkerframework:checker-qual:3.55.1=testRuntimeClasspath
 org.checkerframework:checker-qual:4.0.0=annotationProcessor,testAnnotationProcessor
@@ -70,7 +70,7 @@ org.pcollections:pcollections:4.0.1=annotationProcessor,testAnnotationProcessor
 org.postgresql:postgresql:42.7.15=testRuntimeClasspath
 org.rnorth.duct-tape:duct-tape:1.0.8=testCompileClasspath,testRuntimeClasspath
 org.slf4j:slf4j-api:1.7.36=testCompileClasspath
-org.slf4j:slf4j-api:2.0.15=testRuntimeClasspath
+org.slf4j:slf4j-api:2.0.17=testRuntimeClasspath
 org.testcontainers:database-commons:1.21.4=testCompileClasspath,testRuntimeClasspath
 org.testcontainers:jdbc:1.21.4=testCompileClasspath,testRuntimeClasspath
 org.testcontainers:mysql:1.21.4=testRuntimeClasspath
