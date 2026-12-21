@@ -2,7 +2,7 @@ package org.framefork.testing.hibernate.database;
 
 import org.postgresql.ds.PGSimpleDataSource;
 import org.testcontainers.containers.JdbcDatabaseContainer;
-import org.testcontainers.containers.PostgreSQLContainer;
+import org.testcontainers.postgresql.PostgreSQLContainer;
 import org.testcontainers.utility.DockerImageName;
 
 import javax.sql.DataSource;
@@ -51,7 +51,7 @@ public final class PostgreSQLTestDatabase extends ContainerTestDatabase
     @Override
     protected JdbcDatabaseContainer<?> createContainer()
     {
-        var container = new PostgreSQLContainer<>(image);
+        var container = new PostgreSQLContainer(image);
         container.withDatabaseName("framefork");
         container.withUsername("framefork");
         container.withPassword("framefork");

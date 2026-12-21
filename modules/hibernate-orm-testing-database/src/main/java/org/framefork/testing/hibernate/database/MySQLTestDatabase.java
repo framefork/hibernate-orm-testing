@@ -2,7 +2,7 @@ package org.framefork.testing.hibernate.database;
 
 import com.mysql.cj.jdbc.MysqlDataSource;
 import org.testcontainers.containers.JdbcDatabaseContainer;
-import org.testcontainers.containers.MySQLContainer;
+import org.testcontainers.mysql.MySQLContainer;
 import org.testcontainers.utility.DockerImageName;
 
 import javax.sql.DataSource;
@@ -51,7 +51,7 @@ public final class MySQLTestDatabase extends ContainerTestDatabase
     @Override
     protected JdbcDatabaseContainer<?> createContainer()
     {
-        var container = new MySQLContainer<>(image);
+        var container = new MySQLContainer(image);
         container.withDatabaseName("framefork");
         container.withUsername("framefork");
         container.withPassword("framefork");

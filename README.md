@@ -22,6 +22,9 @@ Every Hibernate ORM minor a module covers is tested at its newest patch, listed 
 
 Minimum supported Java is 17. The tests need a Docker daemon that Testcontainers can reach.
 
+From 0.2.0 on, the library runs on Testcontainers 2.x: it depends on `org.testcontainers:testcontainers-jdbc`, `testcontainers-postgresql` and `testcontainers-mysql`, which replace the 1.x artifacts `jdbc`, `postgresql` and `mysql`.
+It cannot share a test classpath with Testcontainers 1.x, so a build that still has to stay on Testcontainers 1.x stays on hibernate-orm-testing 0.1.x.
+
 ## Usage
 
 Extend `AbstractPostgreSQLIntegrationTest` or `AbstractMySQLIntegrationTest` and list the entities the test needs.
