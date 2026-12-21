@@ -81,6 +81,7 @@ interface EntityRoundTripContract
         var expectedName = switch (expectedKind()) {
             case POSTGRESQL -> "PostgreSQL";
             case MYSQL -> "MySQL";
+            case MARIADB -> "MariaDB";
         };
         assertThat(dialect.getClass().getSimpleName()).startsWith(expectedName);
     }

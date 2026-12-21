@@ -9,8 +9,10 @@ logback-classic = { module = "ch.qos.logback:logback-classic", version = "1.5.38
 testcontainers-jdbc = { module = "org.testcontainers:testcontainers-jdbc", version.ref = "testcontainers" }
 testcontainers-postgresql = { module = "org.testcontainers:testcontainers-postgresql", version.ref = "testcontainers" }
 testcontainers-mysql = { module = "org.testcontainers:testcontainers-mysql", version.ref = "testcontainers" }
+testcontainers-mariadb = { module = "org.testcontainers:testcontainers-mariadb", version.ref = "testcontainers" }
 postgresql = { module = "org.postgresql:postgresql", version = "42.7.15" }
 mysql = { module = "com.mysql:mysql-connector-j", version = "9.7.0" }
+mariadb = { module = "org.mariadb.jdbc:mariadb-java-client", version = "3.5.11" }
 
 # Each hibernate-orm-testing-NN module compiles against the first release of its line (compileOnly, so the consumer's own hibernate-core decides the
 # runtime version). Every Hibernate minor is tested at its newest patch: the first minor of a module's range by the module itself, the others by
