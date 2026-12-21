@@ -1,14 +1,14 @@
 [versions]
-testcontainers = "1.21.4"
+testcontainers = "2.0.5"
 
 [libraries]
 junit-jupiter-api = { module = "org.junit.jupiter:junit-jupiter-api", version = "5.10.3" }
 assertj-core = { module = "org.assertj:assertj-core", version = "3.27.7" }
 logback-classic = { module = "ch.qos.logback:logback-classic", version = "1.5.38" }
 
-testcontainers-jdbc = { module = "org.testcontainers:jdbc", version.ref = "testcontainers" }
-testcontainers-postgresql = { module = "org.testcontainers:postgresql", version.ref = "testcontainers" }
-testcontainers-mysql = { module = "org.testcontainers:mysql", version.ref = "testcontainers" }
+testcontainers-jdbc = { module = "org.testcontainers:testcontainers-jdbc", version.ref = "testcontainers" }
+testcontainers-postgresql = { module = "org.testcontainers:testcontainers-postgresql", version.ref = "testcontainers" }
+testcontainers-mysql = { module = "org.testcontainers:testcontainers-mysql", version.ref = "testcontainers" }
 postgresql = { module = "org.postgresql:postgresql", version = "42.7.15" }
 mysql = { module = "com.mysql:mysql-connector-j", version = "9.7.0" }
 
