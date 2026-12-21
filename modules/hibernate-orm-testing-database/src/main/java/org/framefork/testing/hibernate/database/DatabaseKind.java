@@ -16,4 +16,9 @@ public enum DatabaseKind
      */
     MYSQL,
 
+    /**
+     * MariaDB, see {@link MariaDBTestDatabase}.
+     */
+    MARIADB,
+
 }

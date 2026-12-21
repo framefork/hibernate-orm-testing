@@ -13,7 +13,7 @@ final class TestDatabaseTest
 
     static Stream<TestDatabase> databases()
     {
-        return Stream.of(PostgreSQLTestDatabase.shared(), MySQLTestDatabase.shared());
+        return Stream.of(PostgreSQLTestDatabase.shared(), MySQLTestDatabase.shared(), MariaDBTestDatabase.shared());
     }
 
     @ParameterizedTest
@@ -35,6 +35,7 @@ final class TestDatabaseTest
         var again = switch (database.kind()) {
             case POSTGRESQL -> PostgreSQLTestDatabase.shared();
             case MYSQL -> MySQLTestDatabase.shared();
+            case MARIADB -> MariaDBTestDatabase.shared();
         };
         assertThat(again).isSameAs(database);
     }
