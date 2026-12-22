@@ -12,7 +12,7 @@ import java.util.function.Consumer;
 import java.util.function.Function;
 
 /**
- * JUnit 5 base for tests that need a {@link SessionFactory} for a few entity classes.
+ * JUnit 5 and 6 base for tests that need a {@link SessionFactory} for a few entity classes.
  * <p>
  * Before each test it builds a fresh session factory from {@link #entities()}, which creates the schema; after each test it closes the factory,
  * which drops the schema. Every test therefore starts on empty tables and fresh sequences.
