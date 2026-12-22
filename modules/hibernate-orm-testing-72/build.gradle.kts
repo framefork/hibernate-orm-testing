@@ -12,4 +12,4 @@ dependencies {
     testRuntimeOnly(libs.logback.classic)
 }
 
-project.description = "Session factory, transaction helpers and JUnit 5 test bases for integration tests against Hibernate ORM 7.2, 7.3 and 7.4"
+project.description = "Session factory, transaction helpers and JUnit 5 and 6 test bases for integration tests against Hibernate ORM 7.2, 7.3 and 7.4"
