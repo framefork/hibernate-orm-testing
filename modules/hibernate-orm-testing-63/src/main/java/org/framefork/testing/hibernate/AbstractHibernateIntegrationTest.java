@@ -33,8 +33,10 @@ public abstract class AbstractHibernateIntegrationTest
     {
     }
 
+    // The names of the two lifecycle methods are long so that no test class declares a method with the same name by accident. Before 5.11, JUnit would then
+    // skip the method here, even though a package-private method cannot be overridden from another package: https://github.com/junit-team/junit-framework/issues/3553
     @BeforeEach
-    final void buildSessionFactory()
+    final void openHibernateIntegrationTestSessionFactory()
     {
         var properties = new Properties();
         additionalProperties(properties);
@@ -47,7 +49,7 @@ public abstract class AbstractHibernateIntegrationTest
     }
 
     @AfterEach
-    final void closeSessionFactory()
+    final void closeHibernateIntegrationTestSessionFactory()
     {
         var current = sessionFactory;
         sessionFactory = null;
