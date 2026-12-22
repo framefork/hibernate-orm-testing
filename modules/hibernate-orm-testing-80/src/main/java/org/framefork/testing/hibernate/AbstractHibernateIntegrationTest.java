@@ -12,7 +12,7 @@ import java.util.function.Consumer;
 import java.util.function.Function;
 
 /**
- * JUnit 5 base for tests that need a {@link SessionFactory} for a few entity classes.
+ * JUnit 5 and 6 base for tests that need a {@link SessionFactory} for a few entity classes.
  * <p>
  * Before each test it builds a fresh session factory from {@link #entities()}, which creates the schema; after each test it closes the factory,
  * which drops the schema. Every test therefore starts on empty tables and fresh sequences.
@@ -33,8 +33,10 @@ public abstract class AbstractHibernateIntegrationTest
     {
     }
 
+    // The names of the two lifecycle methods are long so that no test class declares a method with the same name by accident. Before 5.11, JUnit would then
+    // skip the method here, even though a package-private method cannot be overridden from another package: https://github.com/junit-team/junit-framework/issues/3553
     @BeforeEach
-    final void buildSessionFactory()
+    final void openHibernateIntegrationTestSessionFactory()
     {
         var properties = new Properties();
         additionalProperties(properties);
@@ -47,7 +49,7 @@ public abstract class AbstractHibernateIntegrationTest
     }
 
     @AfterEach
-    final void closeSessionFactory()
+    final void closeHibernateIntegrationTestSessionFactory()
     {
         var current = sessionFactory;
         sessionFactory = null;
