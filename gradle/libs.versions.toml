@@ -1,8 +1,11 @@
 [versions]
+# The oldest JUnit the test bases support: the version they publish, and the one testing/testing-hibernate-orm-testing-junit5 runs on.
+junit-oldest = "5.10.3"
 testcontainers = "2.0.5"
 
 [libraries]
-junit-jupiter-api = { module = "org.junit.jupiter:junit-jupiter-api", version = "5.10.3" }
+junit-jupiter-api = { module = "org.junit.jupiter:junit-jupiter-api", version.ref = "junit-oldest" }
+junit-bom-oldest = { module = "org.junit:junit-bom", version.ref = "junit-oldest" }
 assertj-core = { module = "org.assertj:assertj-core", version = "3.27.7" }
 logback-classic = { module = "ch.qos.logback:logback-classic", version = "1.5.38" }
 
